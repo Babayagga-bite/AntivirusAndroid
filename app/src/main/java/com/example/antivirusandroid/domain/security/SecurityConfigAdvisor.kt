@@ -62,8 +62,10 @@ class SecurityConfigAdvisor(private val context: Context) {
     }
 
     private fun batteryCheck(): Check {
-        val powerManager = context.getSystemService(PowerManager::class.java)
-        val ok = powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
+        val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        // Antes de Android 6 (API 23) no existe Doze ni optimización de batería
+        val ok = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+            powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
         return Check(
             title = "Exención de optimización de batería",
             description = if (ok) {
@@ -118,7 +120,7 @@ class SecurityConfigAdvisor(private val context: Context) {
 
     private fun deviceAdminCheck(): Check {
         val admins = try {
-            context.getSystemService(DevicePolicyManager::class.java)
+            (context.getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager)
                 ?.activeAdmins?.map { it.packageName }?.distinct() ?: emptyList()
         } catch (e: Exception) {
             emptyList()
@@ -137,8 +139,13 @@ class SecurityConfigAdvisor(private val context: Context) {
 
     private fun screenLockCheck(): Check {
         val keyguardManager =
-            context.getSystemService(android.app.KeyguardManager::class.java)
-        val ok = keyguardManager?.isDeviceSecure == true
+            context.getSystemService(Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
+        val ok = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            keyguardManager?.isDeviceSecure == true
+        } else {
+            @Suppress("DEPRECATION")
+            keyguardManager?.isKeyguardSecure == true
+        }
         return Check(
             title = "Bloqueo de pantalla seguro",
             description = if (ok) {
@@ -170,8 +177,12 @@ class SecurityConfigAdvisor(private val context: Context) {
     }
 
     private fun securityPatchCheck(): Check {
-        val patch = Build.VERSION.SECURITY_PATCH
-        val isRecent = try {
+        val patch = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Build.VERSION.SECURITY_PATCH
+        } else {
+            ""
+        }
+        val isRecent = patch.isEmpty() || try {
             val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(patch)
             date != null && System.currentTimeMillis() - date.time < ONE_YEAR_MS
         } catch (e: Exception) {

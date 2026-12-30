@@ -1,6 +1,7 @@
 package com.example.antivirusandroid.ui.notification
 
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import android.os.PowerManager
@@ -34,7 +35,7 @@ class ScanForegroundService : Service() {
     private fun acquireWakeLock() {
         if (wakeLock?.isHeld == true) return
         try {
-            val powerManager = getSystemService(PowerManager::class.java)
+            val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
             wakeLock = powerManager
                 ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "$packageName:scan")
                 ?.apply {

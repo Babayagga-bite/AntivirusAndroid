@@ -95,10 +95,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun showManageStorageSettings() {
+        // El acceso completo por app solo existe desde Android 11 (API 30)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
             data = Uri.parse("package:$packageName")
         }
-        manageStorageLauncher.launch(intent)
+        try {
+            manageStorageLauncher.launch(intent)
+        } catch (e: Exception) {
+            // Sin pantalla de ajustes disponible
+        }
     }
 
     fun isStorageManagerEnabled(): Boolean {

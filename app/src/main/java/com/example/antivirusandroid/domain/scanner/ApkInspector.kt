@@ -56,7 +56,7 @@ class ApkInspector {
                             DEX_NAME.matches(entry.name) && dexScanned < MAX_DEX_BYTES -> {
                                 val budget = (MAX_DEX_BYTES - dexScanned).toInt()
                                 val bytes = zip.getInputStream(entry).use { input ->
-                                    input.readNBytes(budget)
+                                    readLimited(input, budget)
                                 }
                                 dexScanned += bytes.size
                                 val text = String(bytes, Charsets.ISO_8859_1)
@@ -112,6 +112,18 @@ class ApkInspector {
         } catch (e: Exception) {
             emptyList()
         }
+    }
+
+    /** Lee hasta [max] bytes sin depender de `InputStream.readNBytes` (API 33). */
+    private fun readLimited(input: java.io.InputStream, max: Int): ByteArray {
+        val buffer = ByteArray(max)
+        var total = 0
+        while (total < max) {
+            val read = input.read(buffer, total, max - total)
+            if (read < 0) break
+            total += read
+        }
+        return if (total == max) buffer else buffer.copyOf(total)
     }
 
     private companion object {

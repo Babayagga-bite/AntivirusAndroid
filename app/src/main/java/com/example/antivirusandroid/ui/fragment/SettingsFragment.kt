@@ -131,10 +131,14 @@ class SettingsFragment : Fragment() {
 
             SecurityConfigAdvisor.Action.NOTIFICATIONS -> {
                 try {
-                    startActivity(
-                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                            .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().packageName)
-                    )
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                        startActivity(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().packageName)
+                        )
+                    } else {
+                        openSystemSettings(Settings.ACTION_SETTINGS)
+                    }
                 } catch (e: Exception) {
                     openSystemSettings(Settings.ACTION_SETTINGS)
                 }
@@ -158,6 +162,11 @@ class SettingsFragment : Fragment() {
     /** Pide al sistema que no optimice la batería de esta app mientras escanea. */
     private fun requestBatteryExemption() {
         val context = requireContext()
+        // Antes de Android 6 no hay optimización de batería que desactivar
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) {
+            Toast.makeText(context, R.string.battery_exemption_granted, Toast.LENGTH_SHORT).show()
+            return
+        }
         val powerManager = context.getSystemService(PowerManager::class.java)
         if (powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true) {
             Toast.makeText(context, R.string.battery_exemption_granted, Toast.LENGTH_SHORT).show()
