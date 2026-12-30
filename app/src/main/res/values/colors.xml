@@ -1,0 +1,20 @@
+<resources>
+    <color name="primary">#00C853</color>
+    <color name="primary_container">#E8F5E9</color>
+    <color name="secondary">#00BFA5</color>
+    <color name="error">#D32F2F</color>
+    <color name="warning">#F9A825</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="background">#FAFAFA</color>
+
+    <!-- Paleta táctica / militar -->
+    <color name="mil_background">#060A06</color>
+    <color name="mil_panel">#0D150D</color>
+    <color name="mil_line">#274427</color>
+    <color name="mil_green">#4DFF7A</color>
+    <color name="mil_green_dim">#3E8A52</color>
+    <color name="mil_amber">#FFB300</color>
+    <color name="mil_red">#FF3B3B</color>
+    <color name="mil_text">#C8FFD4</color>
+    <color name="mil_black">#050705</color>
+</resources>

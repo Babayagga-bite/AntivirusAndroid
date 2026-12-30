@@ -1,0 +1,65 @@
+<resources>
+    <style name="Theme.AntivirusAndroid" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/mil_green</item>
+        <item name="colorPrimaryDark">@color/mil_background</item>
+        <item name="colorAccent">@color/mil_amber</item>
+        <item name="android:windowBackground">@color/mil_background</item>
+        <item name="android:textColorPrimary">@color/mil_text</item>
+        <item name="android:textColorSecondary">@color/mil_green_dim</item>
+        <item name="android:statusBarColor">@color/mil_background</item>
+        <item name="android:navigationBarColor">@color/mil_background</item>
+        <item name="buttonStyle">@style/Widget.Antivirus.TacticalButton</item>
+    </style>
+
+    <style name="Widget.Antivirus.TacticalButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/btn_tactical</item>
+        <item name="android:textColor">@color/mil_green</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">12sp</item>
+        <item name="textAllCaps">true</item>
+    </style>
+
+    <style name="TacticalTitle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/mil_green</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="TacticalSubtitle">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/mil_green_dim</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="TacticalSection">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/mil_amber</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="TacticalLabel">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/mil_green_dim</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <style name="TacticalValue">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/mil_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TacticalCard">
+        <item name="android:background">@drawable/tactical_panel</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+</resources>

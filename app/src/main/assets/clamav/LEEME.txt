@@ -1,0 +1,16 @@
+Coloca aquí las bases de firmas de ClamAV.
+
+La app las carga automáticamente al arrancar y las combina con las firmas
+del repositorio. Formatos soportados:
+
+  *.hdb / *.mdb  hashes MD5     (hash:tamaño:nombre)
+  *.hsb          hashes SHA1    (hash:tamaño:nombre)
+  *.sfp          hashes SHA256  (hash:tamaño:nombre)
+  *.ndb          firmas extendidas con patrón hexadecimal
+  *.cvd / *.cld  contenedores oficiales de ClamAV
+
+El botón "Ver firmas" de Ajustes muestra cuántas firmas de cada origen
+hay cargadas.
+
+Nota: la base completa de ClamAV (main.cvd / daily.cvd) contiene cientos
+de miles de firmas; en un móvil conviene usar un subconjunto.

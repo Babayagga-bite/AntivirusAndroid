@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.AntivirusAndroid" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/mil_green</item>
+        <item name="colorPrimaryDark">@color/mil_background</item>
+        <item name="colorAccent">@color/mil_amber</item>
+        <item name="android:windowBackground">@color/mil_background</item>
+        <item name="android:textColorPrimary">@color/mil_text</item>
+        <item name="android:textColorSecondary">@color/mil_green_dim</item>
+        <item name="android:statusBarColor">@color/mil_background</item>
+        <item name="android:navigationBarColor">@color/mil_background</item>
+        <item name="buttonStyle">@style/Widget.Antivirus.TacticalButton</item>
+    </style>
+</resources>

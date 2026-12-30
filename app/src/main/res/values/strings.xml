@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">Antivirus Android</string>
+    <string name="dashboard_title">Protección del dispositivo</string>
+    <string name="status_protected">Dispositivo protegido</string>
+    <string name="status_threats_found">Amenazas detectadas</string>
+    <string name="last_scan">Último escaneo</string>
+    <string name="never_scanned">Nunca se ha escaneado</string>
+    <string name="files_scanned">Archivos analizados</string>
+    <string name="threats_detected">Amenazas detectadas</string>
+    <string name="start_scan">Iniciar escaneo</string>
+    <string name="recent_scans">Escaneos recientes</string>
+    <string name="no_scans_yet">No hay escaneos registrados</string>
+    <string name="scan_title">Escaneo en curso</string>
+    <string name="scan_scanning">Analizando archivos…</string>
+    <string name="scan_completed">Escaneo completado</string>
+    <string name="scan_cancelled">Escaneo cancelado</string>
+    <string name="scan_error">Error al escanear</string>
+    <string name="scan_eta">TIEMPO ESTIMADO: %1$s</string>
+    <string name="scan_eta_calculating">TIEMPO ESTIMADO: calculando…</string>
+    <string name="scan_files_scanned">archivos analizados</string>
+    <string name="scan_threats_found">amenazas encontradas</string>
+    <string name="cancel">Cancelar</string>
+    <string name="view_threats">Ver amenazas</string>
+    <string name="threats_title">Amenazas detectadas</string>
+    <string name="no_threats">No se han detectado amenazas</string>
+    <string name="threat_subtitle_none">Tu dispositivo está limpio</string>
+    <string name="action_delete">Eliminar archivo</string>
+    <string name="action_ignore">Ignorar</string>
+    <string name="action_ignored">Ignorado</string>
+    <string name="deleted">Archivo eliminado</string>
+    <string name="confirm_delete_title">¿Eliminar archivo?</string>
+    <string name="confirm_delete_msg">Esta acción no se puede deshacer.</string>
+    <string name="settings_title">Configuración</string>
+    <string name="settings_signatures">Base de datos de firmas</string>
+    <string name="settings_signatures_desc">Firmas de malware conocidas cargadas</string>
+    <string name="settings_update_now">Ver firmas</string>
+    <string name="signatures_dialog_title">Firmas cargadas: %1$d (repositorio: %2$d · ClamAV: %3$d)</string>
+    <string name="settings_scheduled_scan">Escaneo programado</string>
+    <string name="settings_scheduled_scan_desc">Escanear automáticamente cada semana</string>
+    <string name="settings_permissions">Permisos de almacenamiento</string>
+    <string name="settings_permissions_desc">Conceder acceso completo para escaneo profundo</string>
+    <string name="settings_grant_permission">Conceder permiso</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_about_desc">Antivirus Android - Investigación de malware</string>
+    <string name="settings_version">Versión 1.0</string>
+    <string name="severity_critical">Crítico</string>
+    <string name="severity_high">Alto</string>
+    <string name="severity_medium">Medio</string>
+    <string name="severity_low">Bajo</string>
+    <string name="permission_storage_rationale">Se necesita acceso al almacenamiento para analizar archivos en busca de malware.</string>
+    <string name="permission_storage_denied">Sin este permiso solo se podrán escanear los archivos de la aplicación.</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_scan">Escanear</string>
+    <string name="nav_threats">Amenazas</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Notificaciones del escaneo -->
+    <string name="notification_channel_scan">Escaneo de seguridad</string>
+    <string name="notification_channel_scan_desc">Progreso del escaneo de archivos y aplicaciones</string>
+    <string name="notification_scanning_title">Escaneando el dispositivo…</string>
+    <string name="notification_threats_title">⚠ %1$d amenazas detectadas</string>
+    <string name="notification_files_count">%1$d archivos analizados</string>
+    <string name="notification_scan_clean_title">Escaneo completado sin amenazas</string>
+    <string name="notification_scan_completed">%1$d archivos analizados</string>
+    <string name="notification_scan_failed_title">El escaneo falló</string>
+    <string name="signatures_repo_link">Repositorio de firmas ClamAV: https://www.clamav.net</string>
+    <string name="signatures_hub_link">Repositorio Malware Research Hub: https://github.com/darama22/Malware-Research-Hub</string>
+    <string name="settings_battery">Segundo plano</string>
+    <string name="settings_battery_desc">Evita que el sistema detenga el escaneo al salir de la app (optimización de batería)</string>
+    <string name="settings_battery_action">Permitir en segundo plano</string>
+    <string name="battery_exemption_granted">Este dispositivo ya permite que la app se ejecute en segundo plano</string>
+    <string name="battery_exemption_requested">Acepta la exención de batería para que el escaneo no se detenga</string>
+
+    <!-- Reconfiguración asistida de seguridad -->
+    <string name="security_reconfigure">Reconfiguración de seguridad</string>
+    <string name="security_summary">Ajustes aplicados: %1$d de %2$d</string>
+    <string name="security_adjust">Ajustar</string>
+
+    <!-- Limpieza del sistema -->
+    <string name="clean_uninstall">Desinstalar la aplicación</string>
+    <string name="clean_app_info">Permisos e información de la app</string>
+    <string name="clean_accessibility">Revisar servicios de accesibilidad</string>
+    <string name="clean_device_admin">Revisar administradores del dispositivo</string>
+    <string name="clean_options_message">Elige una acción de limpieza. Sin root, Android exige que tú confirmes la desinstalación o el cambio de permisos.</string>
+    <string name="clean_pegasus_warning">Coincide con indicadores de Pegasus/Chrysaor. Un spyware de nivel avanzado puede persistir tras desinstalar la app: la limpieza fiable suele requerir restablecer el dispositivo de fábrica y actualizar Android. Revisa estas opciones y, si sospechas una infección real, acude a un experto.</string>
+
+    <!-- Pantalla táctica de amenazas -->
+    <string name="threats_header">CENTRO DE AMENAZAS</string>
+    <string name="threats_status">MÓDULO TÁCTICO · MONITOREO ACTIVO</string>
+    <string name="threats_count">AMENAZAS EN ÚLTIMO ESCANEO: %1$d</string>
+    <string name="action_delete_short">Eliminar</string>
+    <string name="threat_action_pending">ESTADO: PENDIENTE DE ACCIÓN</string>
+    <string name="threat_action_deleted">ESTADO: ARCHIVO ELIMINADO</string>
+    <string name="threat_action_delete_failed">ESTADO: NO SE PUDO ELIMINAR EL ARCHIVO</string>
+    <string name="threat_action_ignored">ESTADO: AMENAZA IGNORADA</string>
+    <string name="threat_action_quarantined">ESTADO: EN CUARENTENA</string>
+    <string name="action_quarantine">Cuarentena</string>
+    <string name="action_repair">Reparar</string>
+    <string name="action_mark_safe">Segura</string>
+    <string name="scan_history_stats">%1$d archivos · %2$d amenazas</string>
+
+    <!-- Estética táctica global -->
+    <string name="dashboard_subtitle">ESTADO DEL SISTEMA · MONITOREO ACTIVO</string>
+    <string name="scan_subtitle">ANÁLISIS DE ARCHIVOS Y APLICACIONES</string>
+    <string name="settings_subtitle">PANEL DE CONTROL</string>
+    <string name="label_status">ESTADO</string>
+
+    <!-- Cuarentena -->
+    <string name="settings_quarantine">Cuarentena</string>
+    <string name="settings_quarantine_desc">Archivos aislados en almacenamiento privado de la app, sin posibilidad de ejecución</string>
+    <string name="settings_quarantine_view">Ver cuarentena</string>
+    <string name="quarantine_empty">No hay archivos en cuarentena</string>
+    <string name="quarantine_title">Cuarentena (%1$d)</string>
+    <string name="quarantine_restore">Restaurar</string>
+    <string name="quarantine_delete">Eliminar definitivamente</string>
+</resources>
